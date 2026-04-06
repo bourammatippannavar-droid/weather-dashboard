@@ -1,118 +1,346 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/* ============================================================
+   WEATHER DASHBOARD — MODERN UI REDESIGN
+   Font: Poppins (imported via Google Fonts — add this to your HTML <head>):
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+   ============================================================ */
 
+
+/* ─────────────────────────────────────────────
+   1. RESET & BASE
+   Zeroes out browser defaults and sets box-sizing
+   so padding/border are included in element widths.
+   ───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* ─────────────────────────────────────────────
+   2. BODY & GRADIENT BACKGROUND
+   A rich diagonal gradient gives the page depth.
+   Poppins replaces Segoe UI for a cleaner, rounder feel.
+   min-height: 100vh ensures the gradient fills short pages too.
+   ───────────────────────────────────────────── */
 body {
-  font-family: 'Segoe UI', sans-serif;
-  background: #0f172a;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1a2744 50%, #0f2027 100%);
+  background-attachment: fixed;
   color: #e2e8f0;
   min-height: 100vh;
-  padding: 2rem;
+  padding: 2.5rem 1.5rem;
 }
 
+
+/* ─────────────────────────────────────────────
+   3. APP WRAPPER
+   Centers all content and constrains max width.
+   fade-in animation plays once on load.
+   ───────────────────────────────────────────── */
 .app {
-  max-width: 860px;
-  margin: auto;
+  max-width: 880px;
+  margin: 0 auto;
+  animation: fadeIn 0.6s ease both;
 }
 
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ─────────────────────────────────────────────
+   4. HEADING
+   Larger, bolder, with a sky-blue gradient text effect.
+   letter-spacing adds breathing room between characters.
+   ───────────────────────────────────────────── */
 h1 {
-  font-size: 2rem;
-  color: #38bdf8;
-  margin-bottom: 1.5rem;
+  font-size: 2.2rem;
+  font-weight: 700;
   text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: -0.5px;
+  background: linear-gradient(90deg, #38bdf8, #7dd3fc, #38bdf8);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
 }
 
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+
+/* ─────────────────────────────────────────────
+   5. SEARCH BAR
+   Pill-shaped input and button with a glowing focus state.
+   The input grows to fill available space on small screens.
+   ───────────────────────────────────────────── */
 .search-bar {
   display: flex;
-  gap: 10px;
+  gap: 0.6rem;
   justify-content: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
 }
 
 .search-bar input {
-  padding: 0.65rem 1rem;
-  width: 280px;
-  border-radius: 8px;
-  border: 1px solid #334155;
-  background: #1e293b;
+  flex: 1;
+  max-width: 320px;
+  padding: 0.75rem 1.2rem;
+  border-radius: 50px;
+  border: 1.5px solid #334155;
+  background: rgba(30, 41, 59, 0.8);
   color: #e2e8f0;
-  font-size: 1rem;
+  font-family: inherit;
+  font-size: 0.95rem;
   outline: none;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.container {
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+}
+button:hover {
+  transform: scale(1.05);
+}
+
+.search-bar input::placeholder {
+  color: #64748b;
 }
 
 .search-bar input:focus {
   border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
 }
 
 .search-bar button {
-  padding: 0.65rem 1.3rem;
-  background: #38bdf8;
+  padding: 0.75rem 1.6rem;
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
   border: none;
-  border-radius: 8px;
+  border-radius: 50px;
   color: #0f172a;
-  font-weight: 700;
-  font-size: 1rem;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
   cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
 }
 
 .search-bar button:hover {
-  opacity: 0.85;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
 }
 
+.search-bar button:active {
+  transform: translateY(0);
+  opacity: 0.9;
+}
+
+
+/* ─────────────────────────────────────────────
+   6. ERROR MESSAGE
+   Soft red tinted card with a left accent border
+   for clear but non-alarming error feedback.
+   ───────────────────────────────────────────── */
 .error {
-  background: rgba(239,68,68,0.15);
-  border: 1px solid #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-left: 4px solid #ef4444;
   color: #fca5a5;
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
-  margin-bottom: 1rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
   text-align: center;
+  font-size: 0.9rem;
+  animation: fadeIn 0.3s ease both;
 }
 
+
+/* ─────────────────────────────────────────────
+   7. LOADER
+   Centered pulse animation to indicate network activity.
+   ───────────────────────────────────────────── */
 .loader {
   text-align: center;
-  padding: 2rem;
+  padding: 2.5rem;
   color: #94a3b8;
-  font-size: 1rem;
+  font-size: 0.95rem;
+  animation: pulse 1.4s ease-in-out infinite;
 }
 
-.hidden { display: none; }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
 
+.hidden {
+  display: none;
+}
+
+
+/* ─────────────────────────────────────────────
+   8. CURRENT WEATHER CARD
+   Glass-morphism style: frosted dark background,
+   soft border, and a backdrop blur for depth.
+   The subtle top gradient accent gives it a premium feel.
+   ───────────────────────────────────────────── */
 .current {
-  background: #1e293b;
-  border-radius: 16px;
-  padding: 2rem;
-  margin-bottom: 1.5rem;
+  background: rgba(30, 41, 59, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  margin-bottom: 1.75rem;
   text-align: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.6s ease 0.1s both;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  backdrop-filter: blur(10px);
+}
+
+/* Decorative glowing orb in top-right corner */
+.current::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.15), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 .current h2 {
-  font-size: 1.8rem;
-  color: #38bdf8;
-  margin-bottom: 0.75rem;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 0.5rem;
 }
 
 .current p {
-  font-size: 1.1rem;
-  margin: 0.4rem 0;
-  color: #cbd5e1;
+  font-size: 1.05rem;
+  margin: 0.45rem 0;
+  color: #94a3b8;
+  font-weight: 300;
 }
 
+/* Highlight the temperature value */
+.current p strong,
+.current .temp {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+
+/* ─────────────────────────────────────────────
+   9. FORECAST GRID
+   auto-fit columns ensure the grid is naturally
+   responsive — it reflows without media queries.
+   ───────────────────────────────────────────── */
 .forecast {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
   gap: 1rem;
 }
 
+
+/* ─────────────────────────────────────────────
+   10. FORECAST CARDS
+   Each card lifts and brightens on hover via
+   transform + box-shadow transition.
+   staggered animation-delay creates a cascade
+   effect if you add the class via JS on render.
+   ───────────────────────────────────────────── */
 .forecast-card {
-  background: #1e293b;
-  border-radius: 12px;
-  padding: 1rem;
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 1.2rem 1rem;
   text-align: center;
-  font-size: 0.9rem;
-  color: #cbd5e1;
-  line-height: 1.9;
+  font-size: 0.88rem;
+  color: #94a3b8;
+  line-height: 1.8;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  animation: fadeIn 0.5s ease both;
+  cursor: default;
 }
 
+.forecast-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+/* Day label at the top of each forecast card */
 .forecast-card p:first-child {
   color: #38bdf8;
   font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+
+/* ─────────────────────────────────────────────
+   11. STAGGERED CARD ANIMATIONS
+   Add nth-child delays so cards appear one by one.
+   Works automatically — no JS needed.
+   ───────────────────────────────────────────── */
+.forecast-card:nth-child(1) { animation-delay: 0.05s; }
+.forecast-card:nth-child(2) { animation-delay: 0.10s; }
+.forecast-card:nth-child(3) { animation-delay: 0.15s; }
+.forecast-card:nth-child(4) { animation-delay: 0.20s; }
+.forecast-card:nth-child(5) { animation-delay: 0.25s; }
+.forecast-card:nth-child(6) { animation-delay: 0.30s; }
+.forecast-card:nth-child(7) { animation-delay: 0.35s; }
+
+
+/* ─────────────────────────────────────────────
+   12. RESPONSIVE — MOBILE
+   On narrow screens: reduce font sizes, tighten
+   padding, and let the search input go full width.
+   ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+  body {
+    padding: 1.5rem 1rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .search-bar input {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .search-bar button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .current {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .current h2 {
+    font-size: 1.5rem;
+  }
+
+  .forecast {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.75rem;
+  }
 }
