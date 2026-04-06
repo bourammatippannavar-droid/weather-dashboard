@@ -22,4 +22,4 @@ A simple weather application that shows real-time weather data using an API.
 (Add later)
 
 ## 🔗 Live Demo
-(Add after deployment)
+https://bourammatippannavar-droid.github.io/weather-dashboard
